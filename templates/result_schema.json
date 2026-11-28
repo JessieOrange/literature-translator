@@ -1,0 +1,62 @@
+{
+  "$comment": "literature-translator 默认 result.json schema。若评测环境提供 execution-contract，以其 output_contract 为准；本文件作为缺省回退。",
+  "case_id": "string（来自 /input/case.json，必填）",
+  "status": "success | partial | failed | unable",
+  "task_type": "literature_translation",
+  "source_profile": {
+    "total_segments": 0,
+    "translated_segments": 0,
+    "pages": null,
+    "characters": null,
+    "extraction_method": "pdftotext | ocr"
+  },
+  "translation": {
+    "segments": [
+      {
+        "segment_id": "seg_0001",
+        "source_text": "原文段落",
+        "target_text": "译文段落",
+        "source_location": { "page": 1, "section": "Introduction", "paragraph_index": 1 },
+        "notes": "译法依据或存疑说明（可空）",
+        "flagged": false
+      }
+    ],
+    "coverage": {
+      "source_segments": 0,
+      "translated_segments": 0,
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "terminology": {
+    "glossary": [
+      {
+        "source_term": "原文术语",
+        "target_term": "锁定译名",
+        "first_location": "seg_0001",
+        "domain": "领域",
+        "confidence": "high | medium | low"
+      }
+    ],
+    "consistency_report": {
+      "checked": 0,
+      "inconsistent_count": 0,
+      "inconsistent": []
+    }
+  },
+  "verification": {
+    "terminology": { "checked": 0, "passed": 0, "flagged": [] },
+    "completeness": { "source_segments": 0, "translated_segments": 0, "missing": [], "duplicated_ids": [] },
+    "relations": { "checked_segments": 0, "flagged_segments": 0, "flags": [] },
+    "needs_human_review": []
+  },
+  "evidence": {
+    "$comment": "关键结论的证据定位：页码/段落/图表/公式/字段位置",
+    "items": []
+  },
+  "uncertainty": {
+    "$comment": "未报告、无法判断、材料冲突，逐条列出",
+    "items": []
+  },
+  "change_log": []
+}
